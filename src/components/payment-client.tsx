@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -10,10 +10,7 @@ import {
   useSignMessage,
   useSwitchChain,
 } from "wagmi";
-import {
-  getStoredOrder,
-  updateStoredOrder,
-} from "@/lib/local-order-store";
+import { getStoredOrder, updateStoredOrder } from "@/lib/local-order-store";
 import type { OrderRecord } from "@/types/store";
 
 const TARGET_CHAIN_ID = 11155111;
@@ -71,7 +68,7 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
 
   async function handleSign() {
     if (!order || !address) {
-      setMessage("请先连接钱包后再进行订单签名。");
+      setMessage("Please connect your wallet before signing the order.");
       return;
     }
 
@@ -97,15 +94,15 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
         setOrder(updated);
       }
 
-      setMessage("订单签名已完成，可以继续模拟链上支付。");
+      setMessage("Order signed successfully. You can now continue to the mock payment step.");
     } catch {
-      setMessage("签名已取消或失败，请重试。");
+      setMessage("Signing was cancelled or failed. Please try again.");
     }
   }
 
   function handleSimulatePayment() {
     if (!order || !address || !isSupportedChain) {
-      setMessage("请确保钱包已连接，并切换到 Sepolia 测试网络。");
+      setMessage("Please make sure your wallet is connected and switched to the Sepolia test network.");
       return;
     }
 
@@ -132,15 +129,16 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
     return (
       <div className="w-full rounded-3xl border border-dashed border-amber-300 bg-white px-8 py-12 text-center">
         <p className="text-sm font-medium text-amber-700">PAYMENT</p>
-        <h1 className="mt-3 text-3xl font-bold">未找到对应订单</h1>
+        <h1 className="mt-3 text-3xl font-bold">Order not found</h1>
         <p className="mt-3 text-zinc-600">
-          该支付页依赖本地订单记录，请先从结算页创建订单。
+          This payment page depends on a locally stored order record. Please
+          create the order from the checkout page first.
         </p>
         <Link
           href="/shop/checkout"
           className="mt-6 inline-flex rounded-full bg-amber-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-amber-700"
         >
-          返回结算页
+          Back to checkout
         </Link>
       </div>
     );
@@ -150,49 +148,51 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
     <div className="grid w-full gap-6 lg:grid-cols-[1.15fr_0.85fr]">
       <section className="rounded-3xl border bg-white p-6 shadow-sm">
         <p className="text-sm font-medium text-amber-700">PAYMENT</p>
-        <h1 className="mt-2 text-3xl font-bold">钱包签名与支付确认</h1>
+        <h1 className="mt-2 text-3xl font-bold">Wallet signature and payment confirmation</h1>
         <p className="mt-2 text-zinc-600">
-          当前版本使用真实钱包签名配合模拟支付回执，后续可切换为真实合约支付或链上证明登记。
+          This version uses a real wallet signature together with a mock payment
+          receipt. Later, it can be switched to a real contract payment or
+          on-chain proof registration.
         </p>
 
         <div className="mt-6 rounded-2xl bg-orange-50 p-5">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-zinc-500">订单号</span>
+            <span className="text-sm text-zinc-500">Order number</span>
             <span className="font-semibold text-zinc-900">{order.orderNumber}</span>
           </div>
           <div className="mt-2 flex items-center justify-between">
-            <span className="text-sm text-zinc-500">应付金额</span>
+            <span className="text-sm text-zinc-500">Amount due</span>
             <span className="font-semibold text-zinc-900">HKD {order.totalHKD}</span>
           </div>
           <div className="mt-2 flex items-center justify-between">
-            <span className="text-sm text-zinc-500">当前支付状态</span>
+            <span className="text-sm text-zinc-500">Current payment status</span>
             <span className="font-semibold text-zinc-900">
               {order.paymentStatus === "paid"
-                ? "已支付"
+                ? "Paid"
                 : order.paymentStatus === "pending_payment"
-                  ? "待支付"
+                  ? "Pending payment"
                   : order.paymentStatus === "signed"
-                    ? "已签名"
-                    : "待签名"}
+                    ? "Signed"
+                    : "Pending signature"}
             </span>
           </div>
           <div className="mt-2 flex items-center justify-between">
-            <span className="text-sm text-zinc-500">对账状态</span>
+            <span className="text-sm text-zinc-500">Reconciliation status</span>
             <span className="font-semibold text-zinc-900">
               {order.reconciliationStatus === "reconciled"
-                ? "已对账"
+                ? "Reconciled"
                 : order.reconciliationStatus === "pending_review"
-                  ? "待复核"
-                  : "未匹配"}
+                  ? "Pending review"
+                  : "Unmatched"}
             </span>
           </div>
         </div>
 
         <div className="mt-6 space-y-4">
           <div className="rounded-2xl border border-zinc-200 p-5">
-            <h2 className="font-semibold">1. 连接钱包并检查网络</h2>
+            <h2 className="font-semibold">1. Connect wallet and verify network</h2>
             <p className="mt-2 text-sm text-zinc-600">
-              推荐使用 Sepolia 测试网进行当前流程验证。
+              Sepolia testnet is recommended for validating the current flow.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <button
@@ -203,12 +203,12 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
                 className="rounded-full border border-zinc-200 px-4 py-2 text-sm transition hover:bg-zinc-50 disabled:opacity-60"
               >
                 {isConnected
-                  ? "钱包已连接"
+                  ? "Wallet connected"
                   : isConnecting
-                    ? "连接中..."
+                    ? "Connecting..."
                     : metaMaskConnector
-                      ? "连接 MetaMask"
-                      : "未检测到 MetaMask"}
+                      ? "Connect MetaMask"
+                      : "MetaMask not detected"}
               </button>
               <button
                 onClick={() => switchChain({ chainId: TARGET_CHAIN_ID })}
@@ -216,43 +216,45 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
                 className="rounded-full border border-zinc-200 px-4 py-2 text-sm transition hover:bg-zinc-50 disabled:opacity-60"
               >
                 {isSupportedChain
-                  ? "已在 Sepolia"
+                  ? "Already on Sepolia"
                   : isSwitchingChain
-                    ? "切换中..."
-                    : "切换到 Sepolia"}
+                    ? "Switching..."
+                    : "Switch to Sepolia"}
               </button>
             </div>
             <div className="mt-4 text-sm text-zinc-600">
-              <p>钱包地址：{address ?? "未连接"}</p>
-              <p>当前链 ID：{chainId || "未知"}</p>
+              <p>Wallet address: {address ?? "Not connected"}</p>
+              <p>Current chain ID: {chainId || "Unknown"}</p>
             </div>
           </div>
 
           <div className="rounded-2xl border border-zinc-200 p-5">
-            <h2 className="font-semibold">2. 对订单进行钱包签名</h2>
+            <h2 className="font-semibold">2. Sign the order with your wallet</h2>
             <p className="mt-2 text-sm text-zinc-600">
-              钱包签名用于确认订单授权，不会产生 gas 成本。
+              The wallet signature confirms order authorization and does not
+              consume gas.
             </p>
             <button
               onClick={handleSign}
               disabled={!isConnected || isSigning}
               className="mt-4 rounded-full bg-zinc-900 px-4 py-2 text-sm text-white transition hover:bg-zinc-700 disabled:opacity-60"
             >
-              {isSigning ? "签名中..." : "签名确认订单"}
+              {isSigning ? "Signing..." : "Sign order"}
             </button>
           </div>
 
           <div className="rounded-2xl border border-zinc-200 p-5">
-            <h2 className="font-semibold">3. 模拟链上支付回执</h2>
+            <h2 className="font-semibold">3. Generate a mock on-chain payment receipt</h2>
             <p className="mt-2 text-sm text-zinc-600">
-              当前先模拟生成交易哈希，用于打通后台对账与支付状态流。
+              This currently generates a mock transaction hash so the admin and
+              reconciliation flow can be exercised end to end.
             </p>
             <button
               onClick={handleSimulatePayment}
               disabled={!canSimulatePayment}
               className="mt-4 rounded-full bg-amber-600 px-4 py-2 text-sm text-white transition hover:bg-amber-700 disabled:opacity-60"
             >
-              生成模拟支付回执
+              Generate mock payment receipt
             </button>
           </div>
         </div>
@@ -265,42 +267,42 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
       </section>
 
       <section className="rounded-3xl border bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-semibold">支付摘要</h2>
+        <h2 className="text-xl font-semibold">Payment summary</h2>
         <div className="mt-5 space-y-3 text-sm text-zinc-600">
           <div className="flex items-center justify-between">
-            <span>联系人</span>
+            <span>Contact</span>
             <span className="font-medium text-zinc-900">{order.customerName}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span>联系电话</span>
+            <span>Phone</span>
             <span className="font-medium text-zinc-900">{order.phone}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span>履约方式</span>
+            <span>Fulfillment</span>
             <span className="font-medium text-zinc-900">
-              {order.fulfillmentType === "delivery" ? "当日配送" : "门店自提"}
+              {order.fulfillmentType === "delivery" ? "Same-day delivery" : "In-store pickup"}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span>预约时段</span>
+            <span>Pickup slot</span>
             <span className="font-medium text-zinc-900">{order.pickupSlot}</span>
           </div>
           <div className="flex items-center justify-between">
-            <span>签名状态</span>
+            <span>Signature status</span>
             <span className="font-medium text-zinc-900">
-              {order.signatureStatus === "signed" ? "已签名" : "待签名"}
+              {order.signatureStatus === "signed" ? "Signed" : "Pending signature"}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span>交易哈希</span>
+            <span>Transaction hash</span>
             <span className="max-w-40 truncate font-medium text-zinc-900">
-              {order.txHash ?? "尚未生成"}
+              {order.txHash ?? "Not generated yet"}
             </span>
           </div>
         </div>
 
         <div className="mt-6 rounded-2xl bg-zinc-50 p-4">
-          <p className="font-medium text-zinc-900">签名原文</p>
+          <p className="font-medium text-zinc-900">Signature message</p>
           <pre className="mt-3 whitespace-pre-wrap text-xs text-zinc-600">
             {paymentMessage}
           </pre>
@@ -310,7 +312,7 @@ export function PaymentClient({ orderNumber }: { orderNumber: string }) {
           href="/admin"
           className="mt-6 inline-flex rounded-full border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
         >
-          前往后台查看对账
+          Open admin reconciliation
         </Link>
       </section>
     </div>

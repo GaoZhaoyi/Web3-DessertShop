@@ -1,17 +1,17 @@
 ﻿const events = [
   {
-    title: "法式马卡龙基础课",
-    date: "每周六 14:00",
+    title: "French Macaron Fundamentals",
+    date: "Every Saturday, 14:00",
     fee: "HKD 380 / CNY 350",
   },
   {
-    title: "可可风味品鉴会",
-    date: "每周日 16:00",
+    title: "Cocoa Flavor Tasting",
+    date: "Every Sunday, 16:00",
     fee: "HKD 280 / CNY 258",
   },
   {
-    title: "季节限定甜品工作坊",
-    date: "每月第一个周日",
+    title: "Seasonal Dessert Workshop",
+    date: "First Sunday of every month",
     fee: "HKD 480 / CNY 440",
   },
 ];
@@ -21,9 +21,11 @@ export default function ReservationsPage() {
     <div className="w-full space-y-6">
       <section className="rounded-2xl border bg-white p-6 shadow-sm">
         <p className="text-sm font-medium text-amber-700">RESERVATIONS</p>
-        <h1 className="text-3xl font-bold">课程与品鉴预约</h1>
+        <h1 className="text-3xl font-bold">Class and tasting reservations</h1>
         <p className="mt-2 max-w-2xl text-zinc-700">
-          提供烘焙课程和门店品鉴活动的预约入口。后续可结合钱包签名、活动票券与到店核销流程继续增强。
+          Reserve baking classes and in-store tasting events here. This flow can
+          later be expanded with wallet signatures, event tickets, and in-store
+          redemption.
         </p>
       </section>
 
@@ -34,10 +36,12 @@ export default function ReservationsPage() {
             <p className="mt-2 text-sm text-zinc-600">{event.date}</p>
             <p className="mt-2 text-sm text-amber-700">{event.fee}</p>
             <p className="mt-3 text-sm text-zinc-600">
-              适合门店活动运营、品牌体验和会员互动。后续可为高价值活动补充链上门票凭证。
+              Great for event operations, brand experiences, and member
+              engagement. Premium events can later include on-chain ticket
+              credentials.
             </p>
             <button className="mt-4 rounded-full border px-4 py-2 text-sm hover:bg-black/5">
-              立即预约
+              Reserve now
             </button>
           </article>
         ))}

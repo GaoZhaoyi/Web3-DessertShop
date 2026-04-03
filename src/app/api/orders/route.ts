@@ -26,14 +26,14 @@ export async function POST(request: Request) {
 
   if (!body.customer?.customerName || !body.customer.phone) {
     return NextResponse.json(
-      { message: "联系人信息不完整。" },
+      { message: "Contact details are incomplete." },
       { status: 400 }
     );
   }
 
   if (!body.items?.length) {
     return NextResponse.json(
-      { message: "订单中至少需要一件商品。" },
+      { message: "An order must include at least one item." },
       { status: 400 }
     );
   }
@@ -45,6 +45,6 @@ export async function POST(request: Request) {
     fulfillmentType: body.customer.fulfillmentType ?? "pickup",
     paymentStatus: "pending",
     totals: body.totals ?? { hkd: 0, cny: 0 },
-    message: "本地订单创建成功，等待下一步支付。",
+    message: "Local order created successfully. Waiting for the next payment step.",
   });
 }

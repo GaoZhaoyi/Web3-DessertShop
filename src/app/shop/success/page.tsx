@@ -15,20 +15,22 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
   return (
     <div className="w-full rounded-3xl border bg-white px-8 py-12 shadow-sm">
       <p className="text-sm font-medium text-amber-700">ORDER SUCCESS</p>
-      <h1 className="mt-3 text-3xl font-bold">订单已支付</h1>
+      <h1 className="mt-3 text-3xl font-bold">Order paid</h1>
       <p className="mt-3 max-w-2xl text-zinc-600">
-        当前已完成本地订单创建、钱包签名和模拟支付回执流程。你现在可以继续进入后台查看对账状态。
+        The local order, wallet signature, and mock payment receipt flow has
+        been completed. You can now head to the admin view to inspect
+        reconciliation status.
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl bg-orange-50 p-5">
-          <p className="text-sm text-zinc-500">订单号</p>
+          <p className="text-sm text-zinc-500">Order number</p>
           <p className="mt-2 text-xl font-semibold text-zinc-900">{orderNumber}</p>
         </div>
         <div className="rounded-2xl bg-orange-50 p-5">
-          <p className="text-sm text-zinc-500">履约方式</p>
+          <p className="text-sm text-zinc-500">Fulfillment</p>
           <p className="mt-2 text-xl font-semibold text-zinc-900">
-            {fulfillmentType === "delivery" ? "当日配送" : "门店自提"}
+            {fulfillmentType === "delivery" ? "Same-day delivery" : "In-store pickup"}
           </p>
         </div>
       </div>
@@ -38,13 +40,13 @@ export default async function OrderSuccessPage({ searchParams }: SuccessPageProp
           href="/shop"
           className="rounded-full bg-amber-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-amber-700"
         >
-          继续选购
+          Continue shopping
         </Link>
         <Link
           href="/admin"
           className="rounded-full border border-zinc-200 px-5 py-3 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
         >
-          查看后台与对账
+          Open admin and reconciliation
         </Link>
       </div>
     </div>

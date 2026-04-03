@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import {
@@ -51,18 +51,21 @@ export function AdminDashboard() {
     <div className="w-full space-y-6">
       <section className="rounded-3xl border bg-white p-6 shadow-sm">
         <p className="text-sm font-medium text-amber-700">ADMIN & RECONCILIATION</p>
-        <h1 className="mt-2 text-3xl font-bold">后台订单与对账看板</h1>
+        <h1 className="mt-2 text-3xl font-bold">Order operations and reconciliation dashboard</h1>
         <p className="mt-2 max-w-3xl text-zinc-600">
-          当前后台基于本地订单记录实现，重点验证签名、支付状态和对账状态的流转。后续可替换为数据库与链上事件同步服务。
+          The current admin flow is built on local order records and focuses on
+          validating wallet signatures, payment status, and reconciliation state
+          transitions. Later, it can be replaced with a database and an
+          on-chain event sync service.
         </p>
       </section>
 
       <section className="grid gap-4 md:grid-cols-4">
         {[
-          ["订单总数", stats.totalOrders],
-          ["已支付", stats.paidOrders],
-          ["待复核", stats.pendingReview],
-          ["已对账", stats.reconciled],
+          ["Total orders", stats.totalOrders],
+          ["Paid", stats.paidOrders],
+          ["Pending review", stats.pendingReview],
+          ["Reconciled", stats.reconciled],
         ].map(([label, value]) => (
           <article key={label} className="rounded-2xl border bg-white p-5 shadow-sm">
             <p className="text-sm text-zinc-500">{label}</p>
@@ -73,7 +76,7 @@ export function AdminDashboard() {
 
       <section className="rounded-3xl border bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">订单列表</h2>
+          <h2 className="text-xl font-semibold">Order list</h2>
           <select
             value={statusFilter}
             onChange={(event) =>
@@ -83,16 +86,17 @@ export function AdminDashboard() {
             }
             className="rounded-full border border-zinc-200 px-4 py-2 text-sm"
           >
-            <option value="all">全部对账状态</option>
-            <option value="unmatched">未匹配</option>
-            <option value="pending_review">待复核</option>
-            <option value="reconciled">已对账</option>
+            <option value="all">All reconciliation states</option>
+            <option value="unmatched">Unmatched</option>
+            <option value="pending_review">Pending review</option>
+            <option value="reconciled">Reconciled</option>
           </select>
         </div>
 
         {filteredOrders.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-dashed border-zinc-200 px-6 py-12 text-center text-sm text-zinc-500">
-            还没有可用于对账的订单。请先完成结算、签名和支付流程。
+            No orders are available for reconciliation yet. Complete checkout,
+            signing, and payment first.
           </div>
         ) : (
           <div className="mt-6 space-y-4">
@@ -106,49 +110,46 @@ export function AdminDashboard() {
                     <p className="text-xs text-zinc-500">{order.orderNumber}</p>
                     <h3 className="mt-1 text-lg font-semibold">{order.customerName}</h3>
                     <p className="mt-2 text-sm text-zinc-600">
-                      {order.fulfillmentType === "delivery" ? "当日配送" : "门店自提"} ·{" "}
-                      {order.pickupSlot}
+                      {order.fulfillmentType === "delivery" ? "Same-day delivery" : "In-store pickup"} · {order.pickupSlot}
                     </p>
                   </div>
                   <div className="text-right text-sm">
                     <p className="font-semibold text-zinc-900">HKD {order.totalHKD}</p>
                     <p className="mt-1 text-zinc-500">
-                      支付状态：
-                      {order.paymentStatus === "paid"
-                        ? "已支付"
+                      Payment status: {order.paymentStatus === "paid"
+                        ? "Paid"
                         : order.paymentStatus === "pending_payment"
-                          ? "待支付"
+                          ? "Pending payment"
                           : order.paymentStatus === "signed"
-                            ? "已签名"
-                            : "待签名"}
+                            ? "Signed"
+                            : "Pending signature"}
                     </p>
                     <p className="mt-1 text-zinc-500">
-                      对账状态：
-                      {order.reconciliationStatus === "reconciled"
-                        ? "已对账"
+                      Reconciliation status: {order.reconciliationStatus === "reconciled"
+                        ? "Reconciled"
                         : order.reconciliationStatus === "pending_review"
-                          ? "待复核"
-                          : "未匹配"}
+                          ? "Pending review"
+                          : "Unmatched"}
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-4 grid gap-3 text-sm text-zinc-600 md:grid-cols-3">
                   <div className="rounded-2xl bg-zinc-50 p-3">
-                    <p className="text-xs text-zinc-500">钱包地址</p>
+                    <p className="text-xs text-zinc-500">Wallet address</p>
                     <p className="mt-2 break-all text-zinc-900">
-                      {order.walletAddress ?? "尚未绑定"}
+                      {order.walletAddress ?? "Not linked yet"}
                     </p>
                   </div>
                   <div className="rounded-2xl bg-zinc-50 p-3">
-                    <p className="text-xs text-zinc-500">交易哈希</p>
+                    <p className="text-xs text-zinc-500">Transaction hash</p>
                     <p className="mt-2 break-all text-zinc-900">
-                      {order.txHash ?? "尚未生成"}
+                      {order.txHash ?? "Not generated yet"}
                     </p>
                   </div>
                   <div className="rounded-2xl bg-zinc-50 p-3">
-                    <p className="text-xs text-zinc-500">备注</p>
-                    <p className="mt-2 text-zinc-900">{order.notes || "无"}</p>
+                    <p className="text-xs text-zinc-500">Notes</p>
+                    <p className="mt-2 text-zinc-900">{order.notes || "None"}</p>
                   </div>
                 </div>
 
@@ -159,7 +160,7 @@ export function AdminDashboard() {
                     }
                     className="rounded-full border border-zinc-200 px-4 py-2 text-sm transition hover:bg-zinc-50"
                   >
-                    标记待复核
+                    Mark as pending review
                   </button>
                   <button
                     onClick={() =>
@@ -167,13 +168,13 @@ export function AdminDashboard() {
                     }
                     className="rounded-full bg-amber-600 px-4 py-2 text-sm text-white transition hover:bg-amber-700"
                   >
-                    标记已对账
+                    Mark as reconciled
                   </button>
                   <button
                     onClick={() => handleStatusChange(order.orderNumber, "unmatched")}
                     className="rounded-full border border-zinc-200 px-4 py-2 text-sm transition hover:bg-zinc-50"
                   >
-                    重置为未匹配
+                    Reset to unmatched
                   </button>
                 </div>
               </article>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
@@ -17,7 +17,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       }}
       className="mt-4 rounded-full bg-zinc-900 px-4 py-2 text-sm text-white transition hover:bg-zinc-700"
     >
-      {recentlyAdded ? "已加入购物车" : "加入购物车"}
+      {recentlyAdded ? "Added to cart" : "Add to cart"}
     </button>
   );
 }

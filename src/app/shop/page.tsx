@@ -15,16 +15,18 @@ export default function ShopPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-sm font-medium text-amber-700">SHOP</p>
-            <h1 className="text-3xl font-bold">甜品商城</h1>
+            <h1 className="text-3xl font-bold">Dessert Shop</h1>
             <p className="mt-2 max-w-2xl text-zinc-700">
-              支持线上下单、门店自提和价格双币展示。当前已经接入基础购物车与本地订单创建流程。
+              Supports online ordering, in-store pickup, and dual-currency
+              pricing. The current version already includes a basic cart and
+              local order creation flow.
             </p>
           </div>
           <Link
             href="/shop/checkout"
             className="rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-orange-100"
           >
-            前往结算，当前 {totalQuantity} 件商品
+            Go to checkout, {totalQuantity} item{totalQuantity === 1 ? "" : "s"} selected
           </Link>
         </div>
       </section>

@@ -1,17 +1,17 @@
 ﻿const ingredients = [
   {
-    name: "抹茶粉",
-    origin: "日本静冈",
+    name: "Matcha Powder",
+    origin: "Shizuoka, Japan",
     proof: "0x8e2f...d901",
   },
   {
-    name: "可可豆",
-    origin: "厄瓜多尔",
+    name: "Cocoa Beans",
+    origin: "Ecuador",
     proof: "0x9bc1...77fa",
   },
   {
-    name: "淡奶油",
-    origin: "新西兰",
+    name: "Fresh Cream",
+    origin: "New Zealand",
     proof: "0x55da...a0ce",
   },
 ];
@@ -21,9 +21,11 @@ export default function TraceabilityPage() {
     <div className="w-full space-y-6">
       <section className="rounded-2xl border bg-white p-6 shadow-sm">
         <p className="text-sm font-medium text-amber-700">INGREDIENT TRACEABILITY</p>
-        <h1 className="text-3xl font-bold">原料溯源透明区</h1>
+        <h1 className="text-3xl font-bold">Ingredient transparency zone</h1>
         <p className="mt-2 max-w-2xl text-zinc-700">
-          展示核心原料的来源、供应商和链上证明摘要。原始文件保留在链下，关键摘要和哈希写入链上用于公开验证。
+          This page presents the origin, supplier context, and on-chain proof
+          summary for core ingredients. Source files remain off-chain while key
+          summaries and hashes are published for public verification.
         </p>
       </section>
 
@@ -31,10 +33,11 @@ export default function TraceabilityPage() {
         {ingredients.map((item) => (
           <article key={item.name} className="rounded-2xl border bg-white p-5 shadow-sm">
             <h2 className="font-semibold">{item.name}</h2>
-            <p className="mt-2 text-sm text-zinc-600">产地：{item.origin}</p>
-            <p className="mt-2 text-xs text-zinc-500">链上证明：{item.proof}</p>
+            <p className="mt-2 text-sm text-zinc-600">Origin: {item.origin}</p>
+            <p className="mt-2 text-xs text-zinc-500">On-chain proof: {item.proof}</p>
             <p className="mt-3 text-sm text-zinc-600">
-              可用于展示批次登记、供应商证明哈希和检测记录摘要。
+              This area can surface batch registration, supplier proof hashes,
+              and inspection record summaries.
             </p>
           </article>
         ))}

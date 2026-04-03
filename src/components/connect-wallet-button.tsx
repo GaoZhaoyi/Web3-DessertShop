@@ -17,7 +17,7 @@ export function ConnectWalletButton() {
         onClick={() => disconnect()}
         className="rounded-full border border-zinc-200 px-4 py-2 text-sm text-zinc-700 transition hover:bg-black/5"
       >
-        {shortAddress(address)} | 断开
+        {shortAddress(address)} | Disconnect
       </button>
     );
   }
@@ -33,10 +33,10 @@ export function ConnectWalletButton() {
       disabled={!metaMaskConnector || isPending}
     >
       {isPending
-        ? "连接中..."
+        ? "Connecting..."
         : metaMaskConnector
-          ? "连接 MetaMask"
-          : "未检测到 MetaMask"}
+          ? "Connect MetaMask"
+          : "MetaMask not detected"}
     </button>
   );
 }

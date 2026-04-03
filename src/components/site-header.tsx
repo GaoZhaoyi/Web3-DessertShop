@@ -3,12 +3,12 @@ import { CartLink } from "@/components/cart-link";
 import { ConnectWalletButton } from "@/components/connect-wallet-button";
 
 const navItems = [
-  { href: "/", label: "首页" },
-  { href: "/shop", label: "甜品商城" },
-  { href: "/membership", label: "会员权益" },
-  { href: "/reservations", label: "活动预约" },
-  { href: "/traceability", label: "原料溯源" },
-  { href: "/admin", label: "后台对账" },
+  { href: "/", label: "Home" },
+  { href: "/shop", label: "Shop" },
+  { href: "/membership", label: "Membership" },
+  { href: "/reservations", label: "Reservations" },
+  { href: "/traceability", label: "Traceability" },
+  { href: "/admin", label: "Admin" },
 ];
 
 export function SiteHeader() {

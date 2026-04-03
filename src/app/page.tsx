@@ -12,23 +12,26 @@ export default function Home() {
           SWEETCHAIN
         </p>
         <h1 className="max-w-3xl text-4xl font-bold leading-tight">
-          为甜品实体店打造的 Web3 会员、下单与溯源体验
+          A Web3 membership, ordering, and traceability experience for dessert
+          stores
         </h1>
         <p className="mt-4 max-w-2xl text-zinc-700">
-          当前版本聚焦门店自提、会员互动、活动预约和原料证明展示，先通过本地订单流程打通体验，再逐步衔接钱包签名与链上支付。
+          This version focuses on in-store pickup, membership engagement, event
+          reservations, and ingredient proof displays, using a local order flow
+          first before expanding into wallet signatures and on-chain payments.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/shop"
             className="rounded-full bg-amber-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-amber-700"
           >
-            进入甜品商城
+            Enter the shop
           </Link>
           <Link
             href="/traceability"
             className="rounded-full border border-orange-200 px-5 py-3 text-sm font-medium text-zinc-700 transition hover:bg-white/80"
           >
-            查看原料溯源
+            View ingredient traceability
           </Link>
         </div>
       </section>
@@ -36,19 +39,19 @@ export default function Home() {
       <section className="grid gap-4 md:grid-cols-3">
         {[
           {
-            title: "线上点单 + 门店自提",
+            title: "Online ordering + in-store pickup",
             description:
-              "从商品浏览、购物车到本地订单创建，先把实体门店的日常购买链路跑通。",
+              "From product browsing to cart flow and local order creation, this covers the everyday purchase journey for a physical dessert shop.",
           },
           {
-            title: "MetaMask 会员互动",
+            title: "MetaMask membership interactions",
             description:
-              "在连接钱包后展示会员权益、活动徽章与后续可接入的链上身份能力。",
+              "After a wallet connects, members can view benefits, event badges, and future on-chain identity capabilities.",
           },
           {
-            title: "预约与原料证明",
+            title: "Reservations and proof of ingredients",
             description:
-              "把烘焙课程、品鉴活动和核心原料证明放进统一的品牌体验里。",
+              "Baking classes, tasting events, and core ingredient proofs all live within one unified brand experience.",
           },
         ].map((item) => (
           <article key={item.title} className="rounded-2xl border bg-white p-5 shadow-sm">
@@ -61,16 +64,17 @@ export default function Home() {
       <section className="rounded-2xl border bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-xl font-semibold">本周主推</h3>
+            <h3 className="text-xl font-semibold">Featured this week</h3>
             <p className="mt-2 text-zinc-700">
-              下方商品用于展示甜品商城体验，当前已支持基础购物车和结算流程。
+              These items showcase the dessert shop experience and currently
+              support the base cart and checkout flow.
             </p>
           </div>
           <Link
             href="/shop"
             className="text-sm font-medium text-amber-700 transition hover:text-amber-800"
           >
-            查看全部商品
+            View all products
           </Link>
         </div>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
