@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Web3 甜品店项目
 
-## Getting Started
+这是一个基于 [Next.js](https://nextjs.org) 构建的项目，当前用于实现一个面向实体甜品店场景的 Web3 应用原型。
 
-First, run the development server:
+## 快速开始
+
+先启动开发服务器：
 
 ```bash
 npm run dev
-# or
+# 或
 yarn dev
-# or
+# 或
 pnpm dev
-# or
+# 或
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+启动后，在浏览器中打开 [http://localhost:3000](http://localhost:3000) 查看页面效果。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+你可以从修改 `src/app/page.tsx` 开始，保存后页面会自动热更新。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+本项目使用 [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) 加载 [Geist](https://vercel.com/font) 字体。
 
-## Learn More
+## 项目文档
 
-To learn more about Next.js, take a look at the following resources:
+当前仓库内的主要文档包括：
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `docs/project-design.md`：项目设计文档
+- `docs/todo.md`：分阶段开发 Todo 与自检清单
+- `AGENTS.md`：开发过程中的特殊说明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 了解更多
 
-## Deploy on Vercel
+如果你想继续了解 Next.js，可以参考以下资料：
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Next.js 官方文档](https://nextjs.org/docs)
+- [Learn Next.js](https://nextjs.org/learn)
+- [Next.js GitHub 仓库](https://github.com/vercel/next.js)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 部署
+
+如果后续需要部署，可以参考 Next.js 官方部署文档：
+
+- [Next.js 部署指南](https://nextjs.org/docs/app/building-your-application/deploying)

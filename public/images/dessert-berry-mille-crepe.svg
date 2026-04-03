@@ -1,0 +1,14 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#FFF3F6"/>
+  <ellipse cx="600" cy="620" rx="340" ry="85" fill="#EBD8DD"/>
+  <rect x="420" y="360" width="360" height="190" rx="24" fill="#F5D4DC"/>
+  <rect x="420" y="390" width="360" height="20" fill="#FAE7EC"/>
+  <rect x="420" y="430" width="360" height="20" fill="#FAE7EC"/>
+  <rect x="420" y="470" width="360" height="20" fill="#FAE7EC"/>
+  <circle cx="500" cy="340" r="28" fill="#DF4266"/>
+  <circle cx="600" cy="330" r="30" fill="#E94F74"/>
+  <circle cx="700" cy="340" r="28" fill="#DF4266"/>
+  <circle cx="650" cy="305" r="16" fill="#5468D1"/>
+  <text x="600" y="120" text-anchor="middle" fill="#B43A57" font-size="56" font-family="Arial, sans-serif" font-weight="700">Berry Mille Crepe</text>
+  <text x="600" y="178" text-anchor="middle" fill="#C85A74" font-size="30" font-family="Arial, sans-serif">Fresh Fruit Limited</text>
+</svg>

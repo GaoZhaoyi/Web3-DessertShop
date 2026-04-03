@@ -1,0 +1,9 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#F4F1E8"/>
+  <ellipse cx="600" cy="620" rx="320" ry="80" fill="#D8D2C4"/>
+  <path d="M360 540C360 430 465 350 600 350C735 350 840 430 840 540H360Z" fill="#8AA061"/>
+  <path d="M420 520C420 448 498 390 600 390C702 390 780 448 780 520H420Z" fill="#B4C68A"/>
+  <path d="M470 500C470 455 529 420 600 420C671 420 730 455 730 500H470Z" fill="#C7D8A1"/>
+  <text x="600" y="120" text-anchor="middle" fill="#5A6A3F" font-size="58" font-family="Arial, sans-serif" font-weight="700">Matcha Basque</text>
+  <text x="600" y="180" text-anchor="middle" fill="#6F7D55" font-size="30" font-family="Arial, sans-serif">SweetChain Signature</text>
+</svg>

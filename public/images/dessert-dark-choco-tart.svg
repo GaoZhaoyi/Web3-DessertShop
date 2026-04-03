@@ -1,0 +1,10 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" fill="#241A18"/>
+  <ellipse cx="600" cy="620" rx="330" ry="82" fill="#3E2E2A"/>
+  <ellipse cx="600" cy="500" rx="220" ry="130" fill="#4C352F"/>
+  <ellipse cx="600" cy="490" rx="200" ry="112" fill="#6F4B40"/>
+  <ellipse cx="600" cy="485" rx="185" ry="95" fill="#8A5A49"/>
+  <ellipse cx="600" cy="470" rx="165" ry="70" fill="#2A1A16"/>
+  <text x="600" y="120" text-anchor="middle" fill="#F7E3D7" font-size="56" font-family="Arial, sans-serif" font-weight="700">Dark Choco Tart</text>
+  <text x="600" y="178" text-anchor="middle" fill="#EACDC0" font-size="30" font-family="Arial, sans-serif">70% Cocoa Flavor</text>
+</svg>

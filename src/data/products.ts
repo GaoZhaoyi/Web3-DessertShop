@@ -1,0 +1,48 @@
+﻿import type { Product } from "@/types/store";
+
+export const products: Product[] = [
+  {
+    id: "matcha-basque",
+    name: "Matcha Basque",
+    category: "巴斯克蛋糕",
+    image: "/images/dessert-matcha-basque.svg",
+    priceHKD: 68,
+    priceCNY: 62,
+    description: "微苦抹茶与奶香平衡，口感细腻绵密，适合偏爱低糖风味的顾客。",
+    tags: ["低糖口味", "门店热销", "下午茶推荐"],
+    stockLabel: "今日现货",
+  },
+  {
+    id: "berry-mille-crepe",
+    name: "Berry Mille Crepe",
+    category: "千层蛋糕",
+    image: "/images/dessert-berry-mille-crepe.svg",
+    priceHKD: 72,
+    priceCNY: 66,
+    description: "层层薄饼搭配莓果与奶油，酸甜清爽，适合聚会分享与节日庆祝。",
+    tags: ["季节限定", "水果系", "拍照推荐"],
+    stockLabel: "余量较少",
+  },
+  {
+    id: "dark-choco-tart",
+    name: "Dark Choco Tart",
+    category: "可可塔",
+    image: "/images/dessert-dark-choco-tart.svg",
+    priceHKD: 58,
+    priceCNY: 53,
+    description: "70% 黑巧可可风味浓郁扎实，适合搭配美式或拿铁，是经典常驻单品。",
+    tags: ["浓郁可可", "经典常驻", "适合礼盒"],
+    stockLabel: "今日现货",
+  },
+  {
+    id: "seasonal-gift-box",
+    name: "Seasonal Gift Box",
+    category: "节日礼盒",
+    image: "/images/dessert-seasonal-gift-box.svg",
+    priceHKD: 228,
+    priceCNY: 208,
+    description: "节日限定组合，含 6 款 mini 甜品，支持贺卡、礼袋和门店提前预约。",
+    tags: ["节日活动", "礼赠适用", "聚会热门"],
+    stockLabel: "需提前预订",
+  },
+];

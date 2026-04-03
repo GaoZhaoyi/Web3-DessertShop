@@ -1,5 +1,5 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+﻿<!-- BEGIN:nextjs-agent-rules -->
+# 这不是你印象中的 Next.js
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+这个版本包含破坏性变更，API、约定和文件结构都可能与你原有经验不同。在编写代码之前，请先阅读 `node_modules/next/dist/docs/` 中的相关指南，并特别留意废弃提示。
 <!-- END:nextjs-agent-rules -->
